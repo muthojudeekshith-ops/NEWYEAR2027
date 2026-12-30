@@ -1011,3 +1011,13 @@ h2 span {
         transform: none;
     }
 }
+
+.memory-strips {
+    --photo-gap: 14px;
+}
+
+@media (max-width: 600px) {
+    .memory-strips {
+        --photo-gap: 7px;
+    }
+}
