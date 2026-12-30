@@ -1,0 +1,1013 @@
+/* =========================================
+   1. GLOBAL SETTINGS
+========================================= */
+
+:root {
+    --bg-dark: #16070B;
+    --burgundy: #4A0D20;
+    --gold: #D4AF6A;
+    --gold-light: #F6E8C3;
+    --ivory: #F6E8D5;
+    --muted: #BBA8A3;
+
+    --serif: "Playfair Display", serif;
+    --script: "Great Vibes", cursive;
+    --body: "Poppins", sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background:
+        radial-gradient(
+            ellipse at top,
+            #3A0D1C,
+            #16070B 70%
+        );
+
+    color: var(--ivory);
+    font-family: var(--body);
+    overflow-x: hidden;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+button,
+input {
+    font-family: var(--body);
+}
+
+button {
+    cursor: pointer;
+}
+
+::selection {
+    background: var(--gold);
+    color: var(--bg-dark);
+}
+
+
+/* =========================================
+   2. COMMON SCREEN DESIGN
+========================================= */
+
+.screen {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 80px 24px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    position: relative;
+    isolation: isolate;
+}
+
+h1,
+h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+h2 {
+    font-size: clamp(32px, 5vw, 65px);
+}
+
+h2 span {
+    color: var(--gold);
+}
+
+.small-title {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    line-height: 1.8;
+}
+
+.script-text {
+    font-family: var(--script);
+    color: var(--gold-light);
+    font-size: clamp(30px, 5vw, 55px);
+    line-height: 1.4;
+}
+
+.gold-line {
+    width: 110px;
+    height: 1px;
+    margin: 28px auto;
+
+    background: linear-gradient(
+        to right,
+        transparent,
+        var(--gold),
+        transparent
+    );
+}
+
+.passage {
+    max-width: 580px;
+    margin: 20px auto 35px;
+
+    color: var(--muted);
+    font-size: clamp(13px, 2vw, 16px);
+    font-weight: 300;
+    line-height: 2.2;
+    white-space: pre-line;
+}
+
+
+/* =========================================
+   3. GOLD BUTTON
+========================================= */
+
+.gold-button {
+    position: relative;
+    z-index: 3;
+
+    min-width: 180px;
+    margin-top: 25px;
+    padding: 14px 28px;
+
+    border: 1px solid var(--gold);
+    border-radius: 50px;
+
+    background: linear-gradient(
+        135deg,
+        #F0D79A,
+        #C99D52
+    );
+
+    color: #260B15;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        opacity 0.3s ease;
+}
+
+.gold-button:hover:not(:disabled) {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 8px 30px rgba(212, 175, 106, 0.35);
+}
+
+.gold-button:active:not(:disabled) {
+    transform: scale(0.96);
+}
+
+.gold-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+}
+
+
+/* =========================================
+   4. GOLDEN BACKGROUND PARTICLES
+========================================= */
+
+.particles {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    bottom: -20px;
+
+    border-radius: 50%;
+    background: var(--gold);
+
+    opacity: 0;
+
+    box-shadow:
+        0 0 8px rgba(212, 175, 106, 0.8);
+
+    animation: floatParticle linear infinite;
+}
+
+@keyframes floatParticle {
+    0% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.65;
+    }
+
+    85% {
+        opacity: 0.4;
+    }
+
+    100% {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+
+
+/* =========================================
+   5. COUNTDOWN SCREEN
+========================================= */
+
+.countdown-screen {
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(111, 25, 52, 0.35),
+            transparent 65%
+        );
+}
+
+.countdown-screen h1 {
+    font-size: clamp(90px, 20vw, 240px);
+    color: var(--gold-light);
+
+    letter-spacing: 8px;
+
+    text-shadow:
+        0 0 45px rgba(212, 175, 106, 0.18);
+}
+
+.countdown-screen .script-text {
+    margin-top: -10px;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: clamp(8px, 2vw, 20px);
+
+    margin: 35px 0 15px;
+}
+
+.time-box {
+    width: clamp(65px, 12vw, 105px);
+    padding: 16px 5px;
+
+    border: 1px solid rgba(212, 175, 106, 0.35);
+    border-radius: 12px;
+
+    background: rgba(255, 255, 255, 0.035);
+
+    backdrop-filter: blur(12px);
+}
+
+.time-box span {
+    display: block;
+
+    color: var(--gold-light);
+    font-family: var(--serif);
+
+    font-size: clamp(24px, 5vw, 45px);
+
+    font-variant-numeric: tabular-nums;
+}
+
+.time-box small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+
+/* =========================================
+   6. PASSWORD SCREEN
+========================================= */
+
+.password-screen {
+    background:
+        radial-gradient(
+            circle,
+            #3C1021,
+            #16070B 70%
+        );
+}
+
+.glass-card {
+    width: min(100%, 420px);
+    padding: 50px 30px;
+
+    border: 1px solid rgba(212, 175, 106, 0.35);
+    border-radius: 24px;
+
+    background: rgba(255, 255, 255, 0.045);
+
+    backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 20px 80px rgba(0, 0, 0, 0.35);
+}
+
+.lock-icon {
+    color: var(--gold);
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.glass-card h2 {
+    margin: 12px 0;
+    font-size: clamp(28px, 5vw, 42px);
+}
+
+.glass-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+#passwordInput {
+    width: 100%;
+    margin-top: 28px;
+    padding: 15px;
+
+    border: 1px solid rgba(212, 175, 106, 0.5);
+    border-radius: 10px;
+
+    outline: none;
+
+    background: rgba(0, 0, 0, 0.2);
+    color: var(--gold-light);
+
+    text-align: center;
+    font-size: 20px;
+    letter-spacing: 5px;
+
+    transition: 0.3s;
+}
+
+#passwordInput::placeholder {
+    color: #887479;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+#passwordInput:focus {
+    border-color: var(--gold);
+
+    box-shadow:
+        0 0 15px rgba(212, 175, 106, 0.2);
+}
+
+.error-message {
+    min-height: 20px;
+    margin-top: 12px;
+
+    color: #FF8D9B !important;
+}
+
+.shake {
+    animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-8px);
+    }
+
+    75% {
+        transform: translateX(8px);
+    }
+}
+
+
+/* =========================================
+   7. GOODBYE 2026
+========================================= */
+
+.passage-screen {
+    background:
+        radial-gradient(
+            ellipse at center,
+            #32101D,
+            #16070B 75%
+        );
+}
+
+
+/* =========================================
+   8. MOVING MEMORY STRIPS
+========================================= */
+
+.memories-screen {
+    overflow: hidden;
+    padding-bottom: 100px;
+}
+
+.section-heading {
+    margin-bottom: 35px;
+}
+
+.memory-strips {
+    width: min(100%, 850px);
+    height: 65vh;
+    height: 65svh;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 14px;
+
+    overflow: hidden;
+    position: relative;
+
+    mask-image: linear-gradient(
+        to bottom,
+        transparent,
+        black 12%,
+        black 88%,
+        transparent
+    );
+}
+
+.photo-strip {
+    height: 100%;
+    overflow: hidden;
+}
+
+.strip-track {
+    display: flex;
+    flex-direction: column;
+
+    gap: 14px;
+
+    will-change: transform;
+
+    animation: moveUp 35s linear infinite;
+}
+
+.photo-strip:nth-child(2) .strip-track {
+    animation-duration: 45s;
+}
+
+.photo-strip:nth-child(3) .strip-track {
+    animation-duration: 30s;
+}
+
+.memory-photo {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+
+    display: block;
+    object-fit: cover;
+
+    border: 1px solid rgba(212, 175, 106, 0.65);
+    border-radius: 8px;
+
+    background: #341322;
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.35);
+}
+
+@keyframes moveUp {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(calc(-50% - 7px));
+    }
+}
+
+
+/* =========================================
+   9. NEW YEAR WISHES AND FLOWERS
+========================================= */
+
+.wishes-screen {
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle,
+            #4A1228,
+            #16070B 75%
+        );
+}
+
+.wishes-content {
+    position: relative;
+    z-index: 2;
+}
+
+.wishes-content .script-text {
+    margin: 15px 0 30px;
+}
+
+.wishes-list {
+    display: grid;
+    gap: 16px;
+}
+
+.wishes-list p {
+    color: var(--ivory);
+    font-family: var(--serif);
+
+    font-size: clamp(15px, 3vw, 21px);
+    font-weight: 400;
+}
+
+.wishes-list p::before {
+    content: "✦";
+    color: var(--gold);
+
+    margin-right: 10px;
+    font-size: 10px;
+}
+
+.flowers {
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.flower {
+    position: absolute;
+
+    color: var(--gold);
+    font-size: clamp(65px, 12vw, 150px);
+
+    opacity: 0;
+
+    transform: scale(0) rotate(-60deg);
+
+    text-shadow:
+        0 0 30px rgba(212, 175, 106, 0.25);
+}
+
+.flower-1 {
+    top: 3%;
+    left: 3%;
+}
+
+.flower-2 {
+    top: 15%;
+    right: 5%;
+    animation-delay: 0.3s !important;
+}
+
+.flower-3 {
+    bottom: 5%;
+    left: 5%;
+    animation-delay: 0.6s !important;
+}
+
+.flower-4 {
+    bottom: 3%;
+    right: 3%;
+    animation-delay: 0.9s !important;
+}
+
+.flower-5 {
+    top: 40%;
+    left: -2%;
+    animation-delay: 1.2s !important;
+}
+
+.flower-6 {
+    top: 45%;
+    right: -2%;
+    animation-delay: 1.5s !important;
+}
+
+.flowers.bloom .flower {
+    animation: bloomFlower 1.8s ease forwards;
+}
+
+@keyframes bloomFlower {
+    from {
+        opacity: 0;
+        transform: scale(0) rotate(-60deg);
+    }
+
+    to {
+        opacity: 0.35;
+        transform: scale(1) rotate(0);
+    }
+}
+
+
+/* =========================================
+   10. PROMISE SCREEN
+========================================= */
+
+.promise-screen {
+    background:
+        radial-gradient(
+            circle,
+            #34101F,
+            #16070B 70%
+        );
+}
+
+.signature {
+    margin: 5px 0 20px;
+}
+
+
+/* =========================================
+   11. GIFT SCREEN
+========================================= */
+
+.gift-screen {
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle,
+            #481329,
+            #16070B 75%
+        );
+}
+
+.gift-screen > .script-text {
+    margin: 15px 0;
+}
+
+.gift-box {
+    width: 190px;
+    height: 180px;
+
+    position: relative;
+    margin: 45px auto 15px;
+
+    filter:
+        drop-shadow(
+            0 0 25px rgba(212, 175, 106, 0.3)
+        );
+
+    animation: giftFloat 3s ease-in-out infinite;
+}
+
+.gift-body {
+    width: 170px;
+    height: 120px;
+
+    position: absolute;
+    bottom: 0;
+    left: 10px;
+
+    border: 1px solid var(--gold);
+    border-radius: 4px 4px 12px 12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #7D1839,
+            #3A0A1B
+        );
+}
+
+.gift-lid {
+    width: 190px;
+    height: 42px;
+
+    position: absolute;
+    top: 20px;
+    left: 0;
+
+    z-index: 2;
+
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #A12B50,
+            #53112A
+        );
+
+    transform-origin: left bottom;
+
+    transition: transform 0.9s ease;
+}
+
+.gift-ribbon {
+    width: 28px;
+    height: 100%;
+
+    position: absolute;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    background:
+        linear-gradient(
+            to right,
+            #A87D36,
+            #F5D991,
+            #B68A43
+        );
+}
+
+.gift-ribbon::before {
+    content: "";
+
+    width: 170px;
+    height: 24px;
+
+    position: absolute;
+    top: 38px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    background:
+        linear-gradient(
+            to bottom,
+            #F5D991,
+            #B68A43
+        );
+}
+
+.gift-box.opened {
+    animation: none;
+}
+
+.gift-box.opened .gift-lid {
+    transform:
+        translateY(-65px)
+        rotate(-35deg);
+}
+
+@keyframes giftFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+
+/* =========================================
+   12. SCRATCH CARD
+========================================= */
+
+.scratch-container {
+    width: min(100%, 500px);
+    margin-top: 40px;
+}
+
+.scratch-container h2 {
+    font-size: clamp(28px, 5vw, 42px);
+}
+
+.scratch-container > p {
+    margin: 12px 0 25px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.scratch-card {
+    width: min(100%, 400px);
+    aspect-ratio: 1.65 / 1;
+
+    margin: 0 auto;
+
+    position: relative;
+    overflow: hidden;
+
+    border: 2px solid var(--gold);
+    border-radius: 18px;
+
+    box-shadow:
+        0 0 35px rgba(212, 175, 106, 0.25);
+}
+
+.scratch-reward {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 12px;
+    padding: 15px;
+
+    background:
+        radial-gradient(
+            circle,
+            #FFF7E8,
+            #EAD4A9
+        );
+
+    color: var(--burgundy);
+}
+
+.scratch-reward .small-title {
+    color: #946626;
+}
+
+.scratch-reward h3 {
+    font-family: var(--serif);
+
+    font-size: clamp(20px, 5vw, 32px);
+}
+
+.scratch-reward p {
+    font-size: 13px;
+}
+
+.scratch-reward small {
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+#scratchCanvas {
+    width: 100%;
+    height: 100%;
+
+    position: absolute;
+    inset: 0;
+
+    z-index: 2;
+
+    touch-action: none;
+    cursor: crosshair;
+
+    transition: opacity 0.7s ease;
+}
+
+#scratchCanvas.revealed {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.scratch-hint {
+    font-size: 11px !important;
+}
+
+.ending-text {
+    margin-top: 35px;
+}
+
+
+/* =========================================
+   13. MUSIC BUTTON
+========================================= */
+
+.music-button {
+    width: 48px;
+    height: 48px;
+
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+
+    z-index: 10;
+
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+
+    background: rgba(38, 10, 22, 0.85);
+    color: var(--gold);
+
+    font-size: 22px;
+
+    backdrop-filter: blur(12px);
+
+    transition: 0.3s;
+}
+
+.music-button:hover {
+    transform: scale(1.1);
+}
+
+.music-button.playing {
+    animation: musicPulse 2s infinite;
+}
+
+@keyframes musicPulse {
+    50% {
+        box-shadow:
+            0 0 20px rgba(212, 175, 106, 0.6);
+    }
+}
+
+
+/* =========================================
+   14. SCROLL REVEAL
+========================================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+
+    transition:
+        opacity 1s ease,
+        transform 1s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   15. MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .screen {
+        padding: 65px 20px;
+    }
+
+    .countdown-screen h1 {
+        letter-spacing: 2px;
+    }
+
+    .small-title {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .glass-card {
+        padding: 35px 22px;
+    }
+
+    .memory-strips {
+        height: 55vh;
+        height: 55svh;
+        gap: 7px;
+    }
+
+    .strip-track {
+        gap: 7px;
+    }
+
+    .memory-photo {
+        border-radius: 4px;
+    }
+
+    @keyframes moveUp {
+        from {
+            transform: translateY(0);
+        }
+
+        to {
+            transform: translateY(calc(-50% - 3.5px));
+        }
+    }
+
+    .music-button {
+        right: 12px;
+        bottom: 12px;
+    }
+}
+
+
+/* =========================================
+   16. REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
