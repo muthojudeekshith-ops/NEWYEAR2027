@@ -1,1 +1,417 @@
-.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Its 2027</title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- GOLDEN BACKGROUND PARTICLES -->
+    <div class="particles" id="particles"></div>
+
+
+    <!-- SCREEN 1 : COUNTDOWN -->
+    <section class="screen countdown-screen" id="countdownScreen">
+
+        <span class="small-title">
+            THE BEGINNING OF SOMETHING BEAUTIFUL
+        </span>
+
+        <h1>2027</h1>
+
+        <p class="script-text">
+            Another chapter of us
+        </p>
+
+        <div class="countdown" id="countdown">
+
+            <div class="time-box">
+                <span id="days">00</span>
+                <small>Days</small>
+            </div>
+
+            <div class="time-box">
+                <span id="hours">00</span>
+                <small>Hours</small>
+            </div>
+
+            <div class="time-box">
+                <span id="minutes">00</span>
+                <small>Minutes</small>
+            </div>
+
+            <div class="time-box">
+                <span id="seconds">00</span>
+                <small>Seconds</small>
+            </div>
+
+        </div>
+
+        <button class="gold-button"
+                id="enterButton"
+                disabled>
+
+            Waiting for midnight...
+
+        </button>
+
+    </section>
+
+
+    <!-- SCREEN 2 : PASSWORD -->
+    <section class="screen password-screen"
+             id="passwordScreen"
+             hidden>
+
+        <div class="glass-card">
+
+            <div class="lock-icon">♡</div>
+
+            <span class="small-title">
+                SOMETHING MADE FOR YOU
+            </span>
+
+            <h2>Before we begin...</h2>
+
+            <p>
+                Enter the password to unlock this chapter.
+            </p>
+
+            <input type="password"
+                   id="passwordInput"
+                   placeholder="Enter password"
+                   inputmode="numeric"
+                   maxlength="4">
+
+            <button class="gold-button"
+                    id="unlockButton">
+
+                Unlock ♡
+
+            </button>
+
+            <p class="error-message"
+               id="passwordError"></p>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAIN WEBSITE -->
+    <main id="mainWebsite" hidden>
+
+
+        <!-- SCREEN 3 : GOODBYE 2026 -->
+        <section class="screen passage-screen reveal"
+                 id="goodbyeSection">
+
+            <span class="small-title">
+                A YEAR WORTH REMEMBERING
+            </span>
+
+            <h2>
+                Here is <span>2026,</span>
+                <br>
+                which we passed through.
+            </h2>
+
+            <div class="gold-line"></div>
+
+            <p class="passage">
+
+                2026 was more than just another year.
+
+                It was a collection of little moments,
+                unexpected memories, happiness, challenges,
+                and everything we experienced together.
+
+                As this year comes to an end,
+                I want to look back at the moments
+                that made it special.
+
+              And I'm glad we still love eachother the same
+              We still choose eachother the same.
+              we still have the same interest , same feelings.
+              We passed through many downs & ups then. 
+
+              ANd
+              My favourite forever Baby!
+              I Love You So Much! 
+              I Miss you teribly
+            
+
+            </p>
+
+            <button class="gold-button"
+                    data-scroll="memoriesSection">
+
+                Here's my some of my favs ↓
+
+            </button>
+
+        </section>
+
+
+        <!-- SCREEN 4 : MEMORY STRIPS -->
+        <section class="screen memories-screen"
+                 id="memoriesSection">
+
+            <div class="section-heading reveal">
+
+                <span class="small-title">
+                    Small MB of too Big place in my heart
+                </span>
+
+                <h2>Our <span>2026</span></h2>
+
+                <p class="script-text">
+                    Moments worth keeping forever
+                </p>
+
+            </div>
+
+            <div class="memory-strips">
+
+                <div class="photo-strip">
+                    <div class="strip-track"
+                         id="strip1"></div>
+                </div>
+
+                <div class="photo-strip">
+                    <div class="strip-track"
+                         id="strip2"></div>
+                </div>
+
+                <div class="photo-strip">
+                    <div class="strip-track"
+                         id="strip3"></div>
+                </div>
+
+            </div>
+
+            <button class="gold-button"
+                    data-scroll="wishesSection">
+
+                Goodbye 2026 ↓
+
+            </button>
+
+        </section>
+
+
+        <!-- SCREEN 5 : NEW YEAR WISHES -->
+        <section class="screen wishes-screen"
+                 id="wishesSection">
+
+            <div class="flowers"
+                 id="flowers">
+
+                <div class="flower flower-1">❀</div>
+                <div class="flower flower-2">❀</div>
+                <div class="flower flower-3">✿</div>
+                <div class="flower flower-4">❀</div>
+                <div class="flower flower-5">✿</div>
+                <div class="flower flower-6">❀</div>
+
+            </div>
+
+            <div class="wishes-content reveal">
+
+                <span class="small-title">
+                    A BEAUTIFUL NEW BEGINNING
+                </span>
+
+                <h2>Hello, <span>2027</span></h2>
+
+                <p class="script-text">
+                    Happy New Year ♡
+                </p>
+
+                <div class="wishes-list">
+
+                    <p>More reasons to smile.</p>
+
+                    <p>More little adventures.</p>
+
+                    <p>More memories together.</p>
+
+                    <p>More happiness in every chapter.</p>
+
+                    <p>And a year filled with beautiful moments.</p>
+
+                </div>
+
+                <button class="gold-button"
+                        data-scroll="promiseSection">
+
+                    One little promise ?
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- SCREEN 6 : PROMISE -->
+        <section class="screen promise-screen reveal"
+                 id="promiseSection">
+
+            <span class="small-title">
+                SOMETHING I WANT YOU TO KNOW
+            </span>
+
+            <h2>Let's <span>Promise</span></h2>
+            <div class="gold-line"></div>
+
+            <p class="passage">
+
+                I don't know everything that
+                2027 has planned for us.
+
+                But I promise to value our moments,
+                understand you better, and keep making
+                memories worth looking back at. And
+               I won't annoy you most. & Be a better foyfy.
+
+              And Let's also promise.? 
+              To choose eachother everyday
+              Every night, in evey ups,
+              In every downs, in every situation.
+              In every argument, In every hates, 
+
+            </p>
+
+            <p class="script-text signature">
+                With love, Chitti's Chinnu ♡
+            </p>
+
+            <button class="gold-button"
+                    data-scroll="giftSection">
+
+                One last surprise ↓
+
+            </button>
+
+        </section>
+
+
+        <!-- SCREEN 7 : GIFT -->
+        <section class="screen gift-screen"
+                 id="giftSection">
+
+            <span class="small-title">
+                BECAUSE A NEW YEAR DESERVES A GIFT
+            </span>
+
+            <h2>A little <span>surprise</span></h2>
+
+            <p class="script-text">
+                Made just for you
+            </p>
+
+            <div class="gift-box" id="giftBox">
+
+                <div class="gift-lid"></div>
+
+                <div class="gift-body">
+                    <div class="gift-ribbon"></div>
+                </div>
+
+            </div>
+
+            <button class="gold-button"
+                    id="openGiftButton">
+
+                Open your gift ♡
+
+            </button>
+
+
+            <!-- SCRATCH CARD -->
+            <div class="scratch-container"
+                 id="scratchContainer"
+                 hidden>
+
+                <h2>Your <span>New Year Gift</span></h2>
+
+                <p>Scratch the card to reveal it.</p>
+
+                <div class="scratch-card"
+                     id="scratchCard">
+
+                    <div class="scratch-reward">
+
+                        <span class="small-title">
+                            2027 SPECIAL GIFT
+                        </span>
+
+                        <h3>Unlimited Wishes</h3>
+
+                        <p>
+                            Till the end of the year only.
+                        </p>
+
+                        <small>
+                            Valid from January 1, 2027
+                            to December 31, 2027.
+                        </small>
+
+                    </div>
+
+                    <canvas id="scratchCanvas"></canvas>
+
+                </div>
+
+                <p class="scratch-hint">
+                    Use your finger or mouse to scratch.
+                </p>
+
+                <p class="script-text ending-text">
+                    Happy New Year ♡
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- BACKGROUND MUSIC -->
+    <audio id="bgMusic"
+           src="assets/music.mp3"
+           loop
+           preload="auto">
+    </audio>
+
+    <button class="music-button"
+            id="musicToggle"
+            aria-label="Toggle music">
+
+        ♫
+
+    </button>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
