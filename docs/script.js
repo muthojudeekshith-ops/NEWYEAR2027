@@ -279,7 +279,7 @@ photoOverlay.addEventListener("click", () => {
 const screenIds = [
     "countdownScreen",
     "passwordScreen",
-    "goodbyeScreen",
+    "goodbyeSection",
     "memoriesSection",
     "wishesSection",
     "promiseSection",
@@ -318,9 +318,11 @@ function nextScreen() {
 function previousScreen() {
     showScreen(currentScreen - 1);
 }
+    window.nextScreen = nextScreen;
+window.previousScreen = previousScreen;
 
 document.getElementById("backButton")
-    .addEventListener("click", previousScreen);
+    ?.addEventListener("click", previousScreen);
 
     // 7. SCROLL REVEAL AND FLOWERS
 
@@ -592,5 +594,10 @@ const musicToggle = document.getElementById("musicToggle");
     canvas.addEventListener(
         "lostpointercapture", stopScratching
     );
+    showScreen(0);
 
 });
+
+
+
+
