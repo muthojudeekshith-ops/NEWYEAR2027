@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // 1. NEW YEAR COUNTDOWN — IST
 
     const newYear = new Date(
-        "2026-12-01T00:00:00+05:30"
+        "2027-01-01T00:00:00+05:30"
     ).getTime();
 
     const days = document.getElementById("days");
