@@ -160,7 +160,7 @@
             </p>
 
             <button class="gold-button"
-                    data-scroll="memoriesSection">
+                    onclick="nextScreen()">
 
                 Here's my some of my favs ↓
 
@@ -169,51 +169,68 @@
         </section>
 
 
-        <!-- SCREEN 4 : MEMORY STRIPS -->
-        <section class="screen memories-screen"
-                 id="memoriesSection">
+      <!-- SCREEN 4 : MEMORY STRIPS -->
+<section class="screen memories-screen"
+         id="memoriesSection">
 
-            <div class="section-heading reveal">
+    <div class="section-heading reveal">
 
-                <span class="small-title">
-                    Small MB of too Big place in my heart
-                </span>
+        <span class="small-title">
+            Small MB of too Big place in my heart
+        </span>
 
-                <h2>Our <span>2026</span></h2>
+        <h2>Our <span>2026</span></h2>
 
-                <p class="script-text">
-                    Moments worth keeping forever
-                </p>
+        <p class="script-text">
+            Moments worth keeping forever
+        </p>
 
+    </div>
+
+    <!-- Blurred photo block -->
+    <div class="memories-container locked"
+         id="memoriesContainer">
+
+        <div class="memory-strips strips-wrapper">
+
+            <div class="photo-strip">
+                <div class="strip-track"
+                     id="strip1"></div>
             </div>
 
-            <div class="memory-strips">
-
-                <div class="photo-strip">
-                    <div class="strip-track"
-                         id="strip1"></div>
-                </div>
-
-                <div class="photo-strip">
-                    <div class="strip-track"
-                         id="strip2"></div>
-                </div>
-
-                <div class="photo-strip">
-                    <div class="strip-track"
-                         id="strip3"></div>
-                </div>
-
+            <div class="photo-strip">
+                <div class="strip-track"
+                     id="strip2"></div>
             </div>
 
-            <button class="gold-button"
-                    data-scroll="wishesSection">
+            <div class="photo-strip">
+                <div class="strip-track"
+                     id="strip3"></div>
+            </div>
 
-                Goodbye 2026 ↓
+        </div>
 
-            </button>
+        <!-- Click to reveal memories -->
+        <div class="photo-overlay"
+             id="photoOverlay">
 
-        </section>
+            <span>♡</span>
+
+            <p>Tap to relive our memories</p>
+
+        </div>
+
+    </div>
+
+    <!-- Button-only navigation -->
+    <button class="gold-button"
+            onclick="nextScreen()">
+
+        It's 2027 →
+
+    </button>
+
+</section>
 
 
         <!-- SCREEN 5 : NEW YEAR WISHES -->
@@ -264,9 +281,9 @@
                 </div>
 
                 <button class="gold-button"
-                        data-scroll="promiseSection">
+                        onclick="nextScreen()">
 
-                    One little promise ?
+                    One little promise ? →
 
                 </button>
 
@@ -283,7 +300,7 @@
                 SOMETHING I WANT YOU TO KNOW
             </span>
 
-            <h2>Let's <span>Promise</span></h2>
+            <h2>MY <span>Promise</span></h2>
             <div class="gold-line"></div>
 
             <p class="passage">
@@ -296,7 +313,8 @@
                 memories worth looking back at. And
                I won't annoy you most. & Be a better foyfy.
 
-              And Let's also promise.? 
+                 <h2> And <span>Let's Promise?</span></h2>
+
               To choose eachother everyday
               Every night, in evey ups,
               In every downs, in every situation.
@@ -309,9 +327,9 @@
             </p>
 
             <button class="gold-button"
-                    data-scroll="giftSection">
+                    onclick="nextScreen()">
 
-                One last surprise ↓
+                One last surprise  →
 
             </button>
 
