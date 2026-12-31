@@ -1022,73 +1022,35 @@ h2 span {
     }
 }
 
-/* Disable website scrolling */
+/* Disable whole website scrolling */
 html,
 body {
-    overflow: hidden;
+    margin: 0;
     height: 100%;
+    overflow: hidden;
     overscroll-behavior: none;
 }
 
+/* Enable scrolling INSIDE each screen */
 .screen {
-    overflow: hidden;
+    height: 100vh;
+    height: 100dvh;
+    box-sizing: border-box;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+
+    justify-content: safe center;
 }
 
-/* Navigation buttons */
-.back-button {
-    position: fixed;
-    top: 25px;
-    left: 25px;
-    z-index: 100;
-    display: none;
-    cursor: pointer;
+/* Prevent content from shrinking */
+.screen > * {
+    flex-shrink: 0;
 }
 
-.music-toggle {
-    position: fixed;
-    top: 25px;
-    right: 25px;
-    z-index: 100;
-}
-
-/* Photo strips initially paused */
-.strip-track {
-    animation-play-state: paused;
-}
-
-.memories-container {
-    position: relative;
-    cursor: pointer;
-}
-
-.memories-container.locked .strips-wrapper {
-    filter: blur(12px);
-    opacity: 0.5;
-}
-
-.memories-container.unlocked .strip-track {
-    animation-play-state: running;
-}
-
-.memories-container.unlocked .strips-wrapper {
-    filter: blur(0);
-    opacity: 1;
-}
-
-.strips-wrapper {
-    transition: filter 0.8s, opacity 0.8s;
-}
-
-.photo-overlay {
-    position: absolute;
-    inset: 0;
-    z-index: 5;
-    display: grid;
-    place-items: center;
-    text-align: center;
-    cursor: pointer;
-}
-
-.memories-container.unlocked .photo-overlay {
-    display: none;
+/* Hide inactive screens completely */
+.screen[hidden] {
+    display: none !important;
 }
