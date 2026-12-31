@@ -1021,3 +1021,74 @@ h2 span {
         --photo-gap: 7px;
     }
 }
+
+/* Disable website scrolling */
+html,
+body {
+    overflow: hidden;
+    height: 100%;
+    overscroll-behavior: none;
+}
+
+.screen {
+    overflow: hidden;
+}
+
+/* Navigation buttons */
+.back-button {
+    position: fixed;
+    top: 25px;
+    left: 25px;
+    z-index: 100;
+    display: none;
+    cursor: pointer;
+}
+
+.music-toggle {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    z-index: 100;
+}
+
+/* Photo strips initially paused */
+.strip-track {
+    animation-play-state: paused;
+}
+
+.memories-container {
+    position: relative;
+    cursor: pointer;
+}
+
+.memories-container.locked .strips-wrapper {
+    filter: blur(12px);
+    opacity: 0.5;
+}
+
+.memories-container.unlocked .strip-track {
+    animation-play-state: running;
+}
+
+.memories-container.unlocked .strips-wrapper {
+    filter: blur(0);
+    opacity: 1;
+}
+
+.strips-wrapper {
+    transition: filter 0.8s, opacity 0.8s;
+}
+
+.photo-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    cursor: pointer;
+}
+
+.memories-container.unlocked .photo-overlay {
+    display: none;
+}
