@@ -95,11 +95,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (passwordInput.value === "1624") {
 
-            passwordScreen.hidden = true;
-            mainWebsite.hidden = false;
+           passwordScreen.hidden = true;
+mainWebsite.hidden = false;
 
-            window.scrollTo(0, 0);
+showScreen(2);
 
+const goodbye = document.getElementById("goodbyeSection");
+goodbye.classList.add("show");
+goodbye.scrollTop = 0;
         } else {
 
             passwordError.textContent =
