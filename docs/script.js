@@ -361,10 +361,6 @@ document.getElementById("backButton")
 
 
     // 8. BACKGROUND MUSIC
-
-    const music =
-        document.getElementById("bgMusic");
-
  const music = document.getElementById("bgMusic");
 const musicToggle = document.getElementById("musicToggle");
 
