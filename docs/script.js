@@ -185,6 +185,19 @@ document.addEventListener("DOMContentLoaded", () => {
         document.getElementById("strip3")
     ];
 
+
+    // Photo strips activation
+const memoriesContainer =
+    document.getElementById("memoriesContainer");
+
+const photoOverlay =
+    document.getElementById("photoOverlay");
+
+photoOverlay.addEventListener("click", () => {
+    memoriesContainer.classList.remove("locked");
+    memoriesContainer.classList.add("unlocked");
+});
+    
     // 15 + 15 + 14 = 44 images
 
     const groups = [
@@ -263,26 +276,51 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    // 6. SMOOTH SCROLLING
+const screenIds = [
+    "countdownScreen",
+    "passwordScreen",
+    "goodbyeScreen",
+    "memoriesSection",
+    "wishesSection",
+    "promiseSection",
+    "giftSection"
+];
 
-    document.querySelectorAll("[data-scroll]")
-        .forEach(button => {
+let currentScreen = 0;
 
-            button.addEventListener("click", () => {
+function showScreen(index) {
+    if (index < 0 || index >= screenIds.length) return;
 
-                const target = document.getElementById(
-                    button.dataset.scroll
-                );
+    screenIds.forEach((id, i) => {
+        const screen = document.getElementById(id);
+        if (!screen) return;
 
-                if (target) {
+        screen.hidden = i !== index;
 
-                    target.scrollIntoView({
-                        behavior: "smooth"
-                    });
-                }
-            });
-        });
+        if (i === index) {
+            screen.classList.add("show");
+        }
+    });
 
+    currentScreen = index;
+
+    const backButton = document.getElementById("backButton");
+
+    if (backButton) {
+        backButton.style.display = index === 0 ? "none" : "block";
+    }
+}
+
+function nextScreen() {
+    showScreen(currentScreen + 1);
+}
+
+function previousScreen() {
+    showScreen(currentScreen - 1);
+}
+
+document.getElementById("backButton")
+    .addEventListener("click", previousScreen);
 
     // 7. SCROLL REVEAL AND FLOWERS
 
@@ -327,8 +365,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const music =
         document.getElementById("bgMusic");
 
-    const musicToggle =
-        document.getElementById("musicToggle");
+ const music = document.getElementById("bgMusic");
+const musicToggle = document.getElementById("musicToggle");
 
     music.volume = 0.4;
 
