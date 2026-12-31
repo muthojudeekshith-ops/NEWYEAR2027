@@ -1054,3 +1054,16 @@ body {
 .screen[hidden] {
     display: none !important;
 }
+
+/* Center the memories strips card */
+#memoriesContainer {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-inline: auto;
+}
+
+.memory-strips {
+    margin-inline: auto;
+}
